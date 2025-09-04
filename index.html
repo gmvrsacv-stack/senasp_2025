@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação para Bolsa-Formação 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #ff6b6b;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .subtitle {
+            color: #d8d8d8;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .alert {
+            background: rgba(255, 107, 107, 0.2);
+            border-left: 4px solid #ff6b6b;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+        
+        .form-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #74b9ff;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .radio-group {
+            margin-top: 10px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .radio-option input {
+            margin-right: 10px;
+        }
+        
+        .btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.3s;
+            display: inline-block;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: #5649c9;
+        }
+        
+        .btn-pdf {
+            background: #e74c3c;
+        }
+        
+        .btn-pdf:hover {
+            background: #c0392b;
+        }
+        
+        .btn-email {
+            background: #27ae60;
+        }
+        
+        .btn-email:hover {
+            background: #219653;
+        }
+        
+        .category {
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .category-icon {
+            font-size: 1.5rem;
+            color: #74b9ff;
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .link-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s, background 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .link-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .link-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #74b9ff;
+        }
+        
+        .link-icon {
+            font-size: 1.2rem;
+        }
+        
+        .link-card p {
+            color: #d8d8d8;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .link-btn {
+            display: inline-block;
+            background: #6c5ce7;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .link-btn:hover {
+            background: #5649c9;
+        }
+        
+        .info-box {
+            background: rgba(116, 185, 255, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 40px;
+            border-left: 4px solid #74b9ff;
+            display: none;
+        }
+        
+        .info-box h3 {
+            color: #74b9ff;
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .developer {
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+        
+        .user-info {
+            background: rgba(116, 185, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            display: none;
+        }
+        
+        .action-buttons {
+            text-align: center;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .checklist {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .checklist-item input {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .checklist-item label {
+            margin-bottom: 0;
+            flex: 1;
+        }
+        
+        .email-instructions {
+            background: rgba(255, 193, 7, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #ffc107;
+            display: none;
+        }
+        
+        .email-instructions h3 {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-file-alt logo-icon"></i>
+                <h1>Documentação para Bolsa-Formação 2025</h1>
+            </div>
+            <p class="subtitle">Preencha os dados abaixo para ver a lista de documentos necessários</p>
+            
+            <div class="alert">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Atenção:</strong> Todos os documentos devem ser obtidos dentro dos prazos estabelecidos no edital (30 ou 90 dias, conforme o caso).</p>
+            </div>
+        </header>
+        
+        <div class="form-section" id="form-section">
+            <div class="form-title">
+                <i class="fas fa-user"></i>
+                <h2>Dados do Candidato</h2>
+            </div>
+            
+            <div class="form-group">
+                <label for="nome">Nome de Guerra:</label>
+                <input type="text" id="nome" placeholder="Digite seu nome de guerra">
+            </div>
+            
+            <div class="form-group">
+                <label for="matricula">Matrícula:</label>
+                <input type="text" id="matricula" placeholder="Digite sua matrícula">
+            </div>
+            
+            <div class="form-group">
+                <label>Local em que reside:</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="volta-redonda" name="cidade" value="volta-redonda">
+                        <label for="volta-redonda">Volta Redonda</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="outra-cidade" name="cidade" value="outra-cidade">
+                        <label for="outra-cidade">Outra cidade</label>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="gerarDocumentos()">Gerar Lista de Documentos</button>
+        </div>
+        
+        <div class="welcome-message" id="welcome-message">
+            <!-- Mensagem de boas-vindas será inserida aqui via JavaScript -->
+        </div>
+        
+        <div class="action-buttons" id="action-buttons">
+            <button class="btn btn-pdf" onclick="gerarChecklistPDF()">
+                <i class="fas fa-file-pdf"></i> Gerar Checklist em PDF
+            </button>
+            <button class="btn btn-email" onclick="copiarModeloEmail()">
+                <i class="fas fa-envelope"></i> Copiar Modelo de E-mail
+            </button>
+            <button class="btn" onclick="window.location.reload()">
+                <i class="fas fa-redo"></i> Preencher Novos Dados
+            </button>
+        </div>
+        
+        <div class="user-info" id="user-info">
+            <!-- As informações do usuário serão inseridas aqui via JavaScript -->
+        </div>
+        
+        <div class="category" id="documentos-pessoais">
+            <div class="category-title">
+                <i class="fas fa-id-card category-icon"></i>
+                <h2>Documentos Pessoais</h2>
+            </div>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h3><i class="fas fa-file-invoice-dollar link-icon"></i> Contracheque</h3>
+                    <p>Último contracheque comprovando remuneração mensal bruta de até R$ 15.000,00.</p>
+                    <p><strong>Obtido na:</strong> instituição de origem do candidato</p>
+                    <span class="badge">Documento obrigatório</span>
+                </div>
+                
+                <div class="link-card">
+                    <h3><i class="fas fa-id-card link-icon"></i> CPF Regularizado</h3>
+                    <p>Comprovante de Situação Cadastral no CPF regular perante a Receita Federal.</p>
+                    <a href="https://servicos.receita.fazenda.gov.br/servicos/cpf/consultasituacao/consultapublica.asp" target="_blank" class="link-btn">Obter Comprovante</a>
+                    <span class="badge">Válido por 30 dias</span>
+                </div>
+                
+                <div class="link-card">
+                    <h3><i class="fas fa-camera link-icon"></i> Documento com Foto</h3>
+                    <p>Cópia de documento oficial com foto que comprove a data de nascimento.</p>
+                    <p><strong>Exemplos:</strong> RG, CNH, Passaporte</p>
+                    <span class="badge">Documento obrigatório</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category" id="certidoes-criminais">
+            <div class="category-title">
+                <i class="fas fa-gavel category-icon"></i>
+                <h2>Certidões Criminais</h2>
+            </div>
+            <div class="links-grid" id="certidoes-content">
+                <!-- O conteúdo será gerado dinamicamente via JavaScript -->
+            </div>
+        </div>
+        
+        <div class="category" id="certidoes-administrativas">
+            <div class="category-title">
+                <i class="fas fa-building category-icon"></i>
+                <h2>Certidões Administrativas</h2>
+            </div>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h3><i class="fas fa-clock link-icon"></i> Tempo de Serviço</h3>
+                    <p>Certidão de tempo de serviço na instituição, incluindo data de ingresso (emitida há no máximo 90 dias).</p>
+                    <p><strong>Obtido na:</strong> GMVR - Modelo no Anexo IV</p>
+                    <span class="badge">Válida por 90 dias</span>
+                </div>
+                
+                <div class="link-card">
+                    <h3><i class="fas fa-ban link-icon"></i> Certidão Negativa Administrativa</h3>
+                    <p>Certidão negativa emitida pela Corregedoria ou unidade correcional do órgão (emitida há no máximo 90 dias).</p>
+                    <p><strong>Obtido na:</strong> GMVR - Modelo no Anexo III</p>
+                    <span class="badge">Válida por 90 dias</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category" id="outros-documentos">
+            <div class="category-title">
+                <i class="fas fa-search-dollar category-icon"></i>
+                <h2>Outros Documentos</h2>
+            </div>
+            <div class="links-grid">
+                <div class="link-card">
+                    <h3><i class="fas fa-file-invoice link-icon"></i> Relatório CADIN</h3>
+                    <p>Relatório do Cadastro Informativo de Créditos não Quitados do Setor Público Federal.</p>
+                    <a href="https://cadin.pgfn.gov.br/#/home" target="_blank" class="link-btn">Consultar CADIN</a>
+                    <span class="badge">Válido por 30 dias</span>
+                </div>
+                
+                <div class="link-card">
+                    <h3><i class="fas fa-user-check link-icon"></i> Sinesp Atualizado</h3>
+                    <p>Cadastro no Sinesp completo e devidamente atualizado conforme manual específico.</p>
+                    <a href="https://sinespdrive.mj.gov.br/index.php/s/atualizacao-cadastral#pdfviewer" target="_blank" class="link-btn">Manual de Atualização</a>
+                    <span class="badge">Obrigatório</span>
+                </div>
+                
+                <div class="link-card">
+                    <h3><i class="fas fa-tasks link-icon"></i> Declaração de Atividade Típica</h3>
+                    <p>Declaração de exercício de atividade típica de segurança pública, emitida pela chefia imediata.</p>
+                    <p><strong>Obtido na:</strong> GMVR - Modelo no Anexo V</p>
+                    <span class="badge">Válida por 30 dias</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="email-instructions" id="email-instructions">
+            <h3><i class="fas fa-envelope"></i> Orientações para Solicitar Certidão de 2ª Instância</h3>
+            <p><strong>E-mail para envio:</strong> sgjud.certidao2grau@tjrj.jus.br</p>
+            <p><strong>Assunto:</strong> Solicitação de Certidão Criminal de 2ª Instância</p>
+            <p><strong>Modelo de mensagem:</strong></p>
+            <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 5px; margin: 10px 0;">
+                <p>Bom dia!</p>
+                <p>Venho, por meio desta, solicitar a Certidão Criminal Estadual de 2ª Instância para apresentação junto ao Ministério da Justiça e Segurança Pública, visando à participação no curso do Projeto Bolsa-Formação - Ciclo 2025, conforme Edital Nº 13/2025 (em anexo).</p>
+                <p>Att,</p>
+                <p>[NOME COMPLETO]<br>
+                [CPF]<br>
+                Guarda Municipal de Volta Redonda/RJ<br>
+                [TELEFONE]<br>
+                [E-MAIL]</p>
+            </div>
+            <p><strong>Anexos obrigatórios:</strong></p>
+            <ul>
+                <li>Edital nº 13/2025 (Bolsa-Formação – Ciclo 2025)</li>
+                <li>Documento oficial com foto (preferencialmente CNH Digital)</li>
+                <li>Carteira de Identidade Funcional da GMVR</li>
+            </ul>
+            <button class="btn btn-email" onclick="copiarModeloEmail()">
+                <i class="fas fa-copy"></i> Copiar Modelo de E-mail
+            </button>
+        </div>
+        
+        <div class="checklist" id="checklist">
+            <h3><i class="fas fa-clipboard-list"></i> Checklist de Documentos</h3>
+            <div id="checklist-content">
+                <!-- Conteúdo do checklist será gerado dinamicamente via JavaScript -->
+            </div>
+        </div>
+        
+        <div class="info-box" id="info-box">
+            <h3><i class="fas fa-info-circle"></i> Informações Importantes</h3>
+            <p>• Todos os documentos devem ser digitalizados e anexados no sistema Sisfor durante a inscrição.</p>
+            <p>• Atenção aos prazos de validade de cada documento (30 ou 90 dias).</p>
+            <p id="info-local">• As certidões criminais devem abranger tanto o local de trabalho quanto o local de moradia.</p>
+            <p>• Utilize o checklist acima para acompanhar o andamento da sua documentação.</p>
+            <p>• Em caso de dúvidas, consulte o edital completo ou entre em contato:</p>
+            <p>📧 <strong>E-mail:</strong> pronasci.senappen@mj.gov.br (policiais penais) | bolsaformacao@mj.gov.br (demais categorias)</p>
+        </div>
+        
+        <footer id="footer">
+            <p>Este site é apenas para facilitar o acesso aos links de documentação. Consulte sempre o edital oficial.</p>
+            <p class="developer">Desenvolvido por GM Nesio para auxiliar os agentes de segurança pública</p>
+        </footer>
+    </div>
+
+    <script>
+        // Função para determinar a saudação com base no horário
+        function getSaudacao() {
+            const hora = new Date().getHours();
+            if (hora >= 5 && hora < 12) {
+                return "Bom dia";
+            } else if (hora >= 12 && hora < 18) {
+                return "Boa tarde";
+            } else {
+                return "Boa noite";
+            }
+        }
+
+        function gerarDocumentos() {
+            const nome = document.getElementById('nome').value;
+            const matricula = document.getElementById('matricula').value;
+            const cidade = document.querySelector('input[name="cidade"]:checked');
+            
+            if (!nome || !matricula || !cidade) {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return;
+            }
+            
+            // Esconder o formulário
+            document.getElementById('form-section').style.display = 'none';
+            
+            // Mostrar mensagem de boas-vindas
+            const saudacao = getSaudacao();
+            const welcomeMessage = document.getElementById('welcome-message');
+            welcomeMessage.innerHTML = `<h2>${saudacao}, ${nome}!</h2><p>Aqui está a lista de documentos necessários para sua inscrição:</p>`;
+            welcomeMessage.style.display = 'block';
+            
+            // Mostrar botões de ação
+            document.getElementById('action-buttons').style.display = 'block';
+            
+            // Mostrar informações do usuário
+            const userInfo = document.getElementById('user-info');
+            userInfo.innerHTML = `
+                <h3><i class="fas fa-user"></i> Dados Informados</h3>
+                <p><strong>Nome de Guerra:</strong> ${nome}</p>
+                <p><strong>Matrícula:</strong> ${matricula}</p>
+                <p><strong>Cidade de Residência:</strong> ${cidade.value === 'volta-redonda' ? 'Volta Redonda' : 'Outra Cidade'}</p>
+            `;
+            userInfo.style.display = 'block';
+            
+            // Gerar certidões criminais com base na cidade
+            const certidoesContent = document.getElementById('certidoes-content');
+            let html = '';
+            let checklistItems = '';
+            
+            if (cidade.value === 'volta-redonda') {
+                // Para Volta Redonda - mesma certidão para trabalho e moradia
+                html = `
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Federal (1ª e 2ª Instâncias)</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Federal (local de trabalho e moradia).</p>
+                        <a href="https://certidao-unificada.cjf.jus.br/#/solicitacao-certidao" target="_blank" class="link-btn">Solicitar Certidão Federal</a>
+                        <span class="badge">Válida por 90 dias</span>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Estadual - 1ª Instância</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Estadual de 1ª Instância (local de trabalho e moradia).</p>
+                        <a href="https://www3.tjrj.jus.br/CJE/certidao/judicial/selecionarComarcas" target="_blank" class="link-btn">Solicitar Certidão Estadual</a>
+                        <span class="badge">Válida por 90 dias</span>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Estadual - 2ª Instância</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Estadual de 2ª Instância (local de trabalho e moradia).</p>
+                        <p><strong>Solicitação por e-mail</strong> - veja instruções abaixo</p>
+                        <span class="badge">Válida por 90 dias</span>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Militar da União</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Militar da União.</p>
+                        <a href="https://www.stm.jus.br/servicos-stm/certidao-negativa/emitir-certidao-negativa" target="_blank" class="link-btn">Solicitar Certidão Militar</a>
+                        <span class="badge">Válida por 90 dias</span>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Militar Estadual</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Militar Estadual (1ª e 2ª Instâncias).</p>
+                        <a href="https://www3.tjrj.jus.br/CJE/certidao/judicial/selecionarComarcas" target="_blank" class="link-btn">Solicitar Certidão Militar Estadual</a>
+                        <span class="badge">Selecionar comarca da Capital | Válida por 90 dias</span>
+                    </div>
+                `;
+                
+                // Itens do checklist para Volta Redonda
+                checklistItems = `
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-1">
+                        <label for="check-1">Contracheque</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-2">
+                        <label for="check-2">CPF Regularizado</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-3">
+                        <label for="check-3">Documento com Foto</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-4">
+                        <label for="check-4">Certidão da Justiça Federal</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-5">
+                        <label for="check-5">Certidão da Justiça Estadual - 1ª Instância</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-6">
+                        <label for="check-6">Certidão da Justiça Estadual - 2ª Instância</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-7">
+                        <label for="check-7">Certidão da Justiça Militar da União</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-8">
+                        <label for="check-8">Certidão da Justiça Militar Estadual</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-9">
+                        <label for="check-9">Certidão de Tempo de Serviço</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-10">
+                        <label for="check-10">Certidão Negativa Administrativa</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-11">
+                        <label for="check-11">Declaração de Atividade Típica</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-12">
+                        <label for="check-12">Relatório CADIN</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-13">
+                        <label for="check-13">Sinesp Atualizado</label>
+                    </div>
+                `;
+                
+                // Atualizar informação importante
+                document.getElementById('info-local').textContent = '• Por residir em Volta Redonda, as certidões criminais são as mesmas para local de trabalho e moradia.';
+            } else {
+                // Para outras cidades - certidões separadas para trabalho e moradia
+                html = `
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Federal - Trabalho</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Federal (1ª e 2ª Instâncias) do local de trabalho.</p>
+                        <a href="https://certidao-unificada.cjf.jus.br/#/solicitacao-certidao" target="_blank" class="link-btn">Solicitar Certidão Federal</a>
+                        <span class="badge">Válida por 90 dias</span>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Federal - Moradia</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Federal (1ª e 2ª Instâncias) do local de moradia.</p>
+                        <a href="https://certidao-unificada.cjf.jus.br/#/solicitacao-certidao" target="_blank" class="link-btn">Solicitar Certidão Federal</a>
+                        <span class="badge">Válida por 90 dias</span>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Estadual - 1ª Instância (Trabalho)</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Estadual de 1ª Instância do local de trabalho.</p>
+                        <a href="https://www3.tjrj.jus.br/CJE/certidao/judicial/selecionarComarcas" target="_blank" class="link-btn">Solicitar Certidão Estadual</a>
+                        <span class="badge">Válida por 90 dias</span>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Estadual - 2ª Instância (Trabalho)</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Estadual de 2ª Instância do local de trabalho.</p>
+                        <p><strong>Solicitação por e-mail</strong> - veja instruções abaixo</p>
+                        <span class="badge">Válida por 90 dias</span>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Estadual - 1ª Instância (Moradia)</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Estadual de 1ª Instância do local de moradia.</p>
+                        <a href="https://www3.tjrj.jus.br/CJE/certidao/judicial/selecionarComarcas" target="_blank" class="link-btn">Solicitar Certidão Estadual</a>
+                        <span class="badge">Válida por 90 dias</span>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Estadual - 2ª Instância (Moradia)</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Estadual de 2ª Instância do local de moradia.</p>
+                        <p><strong>Solicitação por e-mail</strong> - veja instruções abaixo</p>
+                        <span class="badge">Válida por 90 dias</span>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Militar da União</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Militar da União.</p>
+                        <a href="https://www.stm.jus.br/servicos-stm/certidao-negativa/emitir-certidao-negativa" target="_blank" class="link-btn">Solicitar Certidão Militar</a>
+                        <span class="badge">Válida por 90 dias</span>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3><i class="fas fa-balance-scale link-icon"></i> Justiça Militar Estadual</h3>
+                        <p>Certidão Negativa de Antecedentes Criminais da Justiça Militar Estadual (1ª e 2ª Instâncias).</p>
+                        <a href="https://www3.tjrj.jus.br/CJE/certidao/judicial/selecionarComarcas" target="_blank" class="link-btn">Solicitar Certidão Militar Estadual</a>
+                        <span class="badge">Selecionar comarca da Capital | Válida por 90 dias</span>
+                    </div>
+                `;
+                
+                // Itens do checklist para outras cidades
+                checklistItems = `
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-1">
+                        <label for
+                                            <div class="checklist-item">
+                        <input type="checkbox" id="check-2">
+                        <label for="check-2">CPF Regularizado</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-3">
+                        <label for="check-3">Documento com Foto</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-4">
+                        <label for="check-4">Certidão da Justiça Federal - Trabalho</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-5">
+                        <label for="check-5">Certidão da Justiça Federal - Moradia</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-6">
+                        <label for="check-6">Certidão da Justiça Estadual - 1ª Instância (Trabalho)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-7">
+                        <label for="check-7">Certidão da Justiça Estadual - 2ª Instância (Trabalho)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-8">
+                        <label for="check-8">Certidão da Justiça Estadual - 1ª Instância (Moradia)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-9">
+                        <label for="check-9">Certidão da Justiça Estadual - 2ª Instância (Moradia)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-10">
+                        <label for="check-10">Certidão da Justiça Militar da União</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-11">
+                        <label for="check-11">Certidão da Justiça Militar Estadual</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-12">
+                        <label for="check-12">Certidão de Tempo de Serviço</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-13">
+                        <label for="check-13">Certidão Negativa Administrativa</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-14">
+                        <label for="check-14">Declaração de Atividade Típica</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-15">
+                        <label for="check-15">Relatório CADIN</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-16">
+                        <label for="check-16">Sinesp Atualizado</label>
+                    </div>
+                `;
+                
+                // Atualizar informação importante
+                document.getElementById('info-local').textContent = '• Por residir em outra cidade, são necessárias certidões criminais separadas para o local de trabalho e para o local de moradia.';
+            }
+            
+            certidoesContent.innerHTML = html;
+            
+            // Preencher checklist
+            document.getElementById('checklist-content').innerHTML = checklistItems;
+            
+            // Mostrar instruções de e-mail para certidão de 2ª instância
+            document.getElementById('email-instructions').style.display = 'block';
+            
+            // Mostrar todas as seções
+            document.querySelectorAll('.category').forEach(section => {
+                section.style.display = 'block';
+            });
+            
+            document.getElementById('checklist').style.display = 'block';
+            document.getElementById('info-box').style.display = 'block';
+            document.getElementById('footer').style.display = 'block';
+            
+            // Rolar para a seção de documentos
+            document.getElementById('documentos-pessoais').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function gerarChecklistPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Adicionar título
+            doc.setFontSize(20);
+            doc.text("Checklist de Documentos - Bolsa Formação 2025", 105, 15, { align: "center" });
+            
+            // Adicionar informações do usuário
+            doc.setFontSize(12);
+            const nome = document.getElementById('nome').value;
+            const matricula = document.getElementById('matricula').value;
+            const cidade = document.querySelector('input[name="cidade"]:checked').value;
+            
+            doc.text(`Nome: ${nome}`, 20, 30);
+            doc.text(`Matrícula: ${matricula}`, 20, 40);
+            doc.text(`Cidade: ${cidade === 'volta-redonda' ? 'Volta Redonda' : 'Outra Cidade'}`, 20, 50);
+            doc.text(`Data: ${new Date().toLocaleDateString()}`, 20, 60);
+            
+            // Adicionar linha separadora
+            doc.line(20, 65, 190, 65);
+            
+            // Adicionar itens do checklist
+            let y = 80;
+            doc.setFontSize(14);
+            doc.text("Lista de Documentos Necessários:", 20, y);
+            y += 10;
+            
+            doc.setFontSize(10);
+            const checklistItems = document.querySelectorAll('.checklist-item');
+            checklistItems.forEach((item, index) => {
+                if (y > 270) {
+                    doc.addPage();
+                    y = 20;
+                }
+                const label = item.querySelector('label').textContent;
+                doc.text(`${index + 1}. ${label}`, 25, y);
+                doc.rect(20, y - 4, 5, 5); // Caixinha de checkbox
+                y += 7;
+            });
+            
+            // Adicionar informações importantes
+            doc.addPage();
+            doc.setFontSize(14);
+            doc.text("Informações Importantes:", 20, 20);
+            doc.setFontSize(10);
+            doc.text("• Todos os documentos devem ser digitalizados e anexados no sistema Sisfor.", 20, 30);
+            doc.text("• Atenção aos prazos de validade de cada documento (30 ou 90 dias).", 20, 40);
+            
+            const cidadeVal = document.querySelector('input[name="cidade"]:checked').value;
+            if (cidadeVal === 'volta-redonda') {
+                doc.text("• Por residir em Volta Redonda, as certidões criminais são as mesmas para local de trabalho e moradia.", 20, 50);
+            } else {
+                doc.text("• Por residir em outra cidade, são necessárias certidões criminais separadas para trabalho e moradia.", 20, 50);
+            }
+            
+            doc.text("• Para certidões de 2ª instância, enviar e-mail para: sgjud.certidao2grau@tjrj.jus.br", 20, 60);
+            doc.text("• Em caso de dúvidas, consulte o edital completo.", 20, 70);
+            
+            // Salvar o PDF
+            doc.save(`Checklist-Bolsa-Formacao-${nome}.pdf`);
+        }
+
+        function copiarModeloEmail() {
+            const nome = document.getElementById('nome').value;
+            const modeloEmail = `Bom dia!
+
+Venho, por meio desta, solicitar a Certidão Criminal Estadual de 2ª Instância para apresentação junto ao Ministério da Justiça e Segurança Pública, visando à participação no curso do Projeto Bolsa-Formação - Ciclo 2025, conforme Edital Nº 13/2025 (em anexo).
+
+Att,
+
+${nome}  
+[INSIRA SEU CPF AQUI]  
+Guarda Municipal de Volta Redonda/RJ  
+[INSIRA SEU TELEFONE AQUI]  
+[INSIRA SEU E-MAIL AQUI]
+
+📎 Anexos:
+- Edital nº 13/2025 (Bolsa-Formação – Ciclo 2025)
+- Documento oficial com foto (preferencialmente CNH Digital)
+- Carteira de Identidade Funcional da GMVR`;
+
+            // Copiar para a área de transferência
+            navigator.clipboard.writeText(modeloEmail).then(() => {
+                alert('Modelo de e-mail copiado para a área de transferência! Basta colar em seu cliente de e-mail.');
+            }).catch(err => {
+                console.error('Erro ao copiar texto: ', err);
+                alert('Não foi possível copiar o modelo. Você pode selecionar e copiar manualmente o texto exibido.');
+            });
+        }
+    </script>
+</body>
+</html>
